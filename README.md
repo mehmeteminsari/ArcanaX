@@ -141,21 +141,6 @@ https://github.com/furkantomu/arcana
 
 ---
 
-# 📷 Screenshots
-
-> Add application screenshots here.
-
-Suggested screenshots:
-
-* Home
-* Tarot Reading
-* Numerology
-* Dream Interpretation
-* Coin Store
-* Profile
-
----
-
 # 🤝 Contributing
 
 Contributions, suggestions and bug reports are always welcome.
