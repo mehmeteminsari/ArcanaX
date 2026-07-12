@@ -16,7 +16,7 @@ class APIService {
 
   private constructor() {
     this.api = axios.create({
-      baseURL: 'http://192.168.1.5:3000/',
+      baseURL: 'https://arcana-3vav.onrender.com/',
     });
     this.setupInterceptors();
   }
