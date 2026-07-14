@@ -3,8 +3,16 @@ import i18n from '@/i18n';
 import {apiService} from '@/services/APIService';
 import {balanceActions} from '@/store/balance/balanceActions';
 import {showToast} from '@/utils/showToast';
+import {logger} from '@/utils/logger';
 import {useNavigation} from '@react-navigation/native';
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useCallback,
+  useMemo,
+} from 'react';
 
 interface Messages {
   role: string;
@@ -54,7 +62,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
   const [comment, setComment] = useState('');
   const [spreadID, setSpreadID] = useState('');
 
-  const saveData = async () => {
+  const saveData = useCallback(async () => {
     try {
       setSaveLoading(true);
       await apiService.post('dream/save', {
@@ -76,7 +84,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
         balanceActions.getBalance({accountId: String(user?.accountId)}),
       );
     } catch (error) {
-      console.log(error);
+      logger.error('saveData error', error);
       showToast({
         message: i18n.t('TOAST.ERROR', {locale: localeValue}),
         type: 'error',
@@ -84,29 +92,43 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
     } finally {
       setSaveLoading(false);
     }
-  };
+  }, [spreadID, user, saveName, rating, comment, localeValue, navigation, dispatch]);
 
-  const value = {
-    dream,
-    setDream,
-    messages,
-    setMessages,
-    loading,
-    setLoading,
-    modalVisible,
-    setModalVisible,
-    saveName,
-    setSaveName,
-    saveLoading,
-    setSaveLoading,
-    saveData,
-    spreadID,
-    setSpreadID,
-    comment,
-    setComment,
-    rating,
-    setRating,
-  };
+  const value = useMemo(
+    () => ({
+      dream,
+      setDream,
+      messages,
+      setMessages,
+      loading,
+      setLoading,
+      modalVisible,
+      setModalVisible,
+      saveName,
+      setSaveName,
+      saveLoading,
+      setSaveLoading,
+      saveData,
+      spreadID,
+      setSpreadID,
+      comment,
+      setComment,
+      rating,
+      setRating,
+    }),
+    [
+      dream,
+      messages,
+      loading,
+      modalVisible,
+      saveName,
+      saveLoading,
+      saveData,
+      spreadID,
+      comment,
+      rating,
+    ],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

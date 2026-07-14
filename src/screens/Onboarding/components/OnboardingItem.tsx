@@ -143,7 +143,7 @@ function RenderItem({index, x, item, openSheet}: Props) {
   );
 }
 
-export default RenderItem;
+export default React.memo(RenderItem);
 
 const styles = StyleSheet.create({
   itemContainer: {

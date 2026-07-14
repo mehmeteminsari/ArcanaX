@@ -1,4 +1,10 @@
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useMemo,
+} from 'react';
 
 interface AppContextType {
   loginType: 'login' | 'register' | 'password';
@@ -32,16 +38,19 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
     confirmPassword: true,
   });
 
-  const value = {
-    loginType,
-    setLoginType,
+  const value = useMemo(
+    () => ({
+      loginType,
+      setLoginType,
 
-    setPasswordVisible,
-    passwordVisible,
+      setPasswordVisible,
+      passwordVisible,
 
-    registerPasswordVisible,
-    setRegisterPasswordVisible,
-  };
+      registerPasswordVisible,
+      setRegisterPasswordVisible,
+    }),
+    [loginType, passwordVisible, registerPasswordVisible],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

@@ -26,6 +26,7 @@ import {balanceActions} from '@/store/balance/balanceActions';
 import {showToast} from '@/utils/showToast';
 
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils';
 import {getStyles} from './styles';
 import {Button, Icon, MyWebComponent, Typography} from '@/components';
 import Advert from '@/components/Advert/Advert';
@@ -72,7 +73,7 @@ const Purchasing = () => {
   useEffect(() => {
     if (connected) {
       getProducts({skus: productSkus}).catch(error =>
-        console.log({message: 'handleGetProducts', error}),
+        logger.error('handleGetProducts', error),
       );
     }
   }, [connected, getProducts]);
@@ -86,7 +87,7 @@ const Purchasing = () => {
             isConsumable: true,
           });
         } catch (err) {
-          console.warn('Satın alma tamamlanamadı:', err);
+          logger.warn('Satın alma tamamlanamadı', {err});
         }
       }
     };
@@ -94,7 +95,7 @@ const Purchasing = () => {
   }, [currentPurchase, finishTransaction]);
   const handleBuyProduct = async () => {
     if (currentPurchase?.transactionId) {
-      console.log('Zaten aktif bir satın alma var, yeni işlem başlatılmıyor.');
+      logger.debug('Zaten aktif bir satın alma var, yeni işlem başlatılmıyor.');
       return;
     }
     try {
@@ -145,7 +146,7 @@ const Purchasing = () => {
         });
       }
     } catch (error: any) {
-      console.log(error.code);
+      logger.error('handleBuyProduct error', error);
       if (error.code !== 'E_USER_CANCELLED') {
         showToast({
           message:

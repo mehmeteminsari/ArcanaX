@@ -2,8 +2,7 @@ import {COLORS, FONTS, SIZES} from '@/styles/theme';
 import { responsiveSize } from '@/utils/responsiveSize';
 import {StyleSheet} from 'react-native';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       flex: 1,
     },
@@ -82,3 +81,5 @@ export const getStyles = () =>
       height: 300,
     },
   });
+
+export const getStyles = () => styles;

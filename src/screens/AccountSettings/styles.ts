@@ -1,8 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {COLORS} from 'styles/theme';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     settingsMenuItem: {
       backgroundColor: '#212121',
       paddingRight: 10,
@@ -28,3 +27,5 @@ export const getStyles = () =>
       marginTop: 20,
     },
   });
+
+export const getStyles = () => styles;

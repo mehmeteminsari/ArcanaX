@@ -1,8 +1,7 @@
 import {COLORS, SIZES} from '@/styles/theme';
 import {StyleSheet} from 'react-native';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       flex: 1,
       gap: 20,
@@ -139,3 +138,5 @@ export const getStyles = () =>
       marginBottom: 10,
     },
   });
+
+export const getStyles = () => styles;

@@ -1,8 +1,7 @@
 import {StyleSheet} from 'react-native';
 import { SIZES} from 'styles/theme';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       flex: 1,
       flexDirection: 'column',
@@ -31,3 +30,5 @@ export const getStyles = () =>
       width: SIZES.width * 0.6,
     },
   });
+
+export const getStyles = () => styles;

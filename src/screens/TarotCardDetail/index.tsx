@@ -8,6 +8,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import {COLORS} from '@/styles/theme';
 import {CustomHeader, Typography} from '@/components';
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils';
 import {
   getImageForCardElement,
   getImageForCardNumber,
@@ -60,7 +61,7 @@ const TarotCardDetail = () => {
 
         setCard(response.data);
       } catch (error) {
-        console.error('Tarot kartları yüklenirken hata oluştu:', error);
+        logger.error('Tarot kartları yüklenirken hata oluştu', error);
         throw new Error('Tarot kartları yüklenemedi!');
       } finally {
         setLoading(false);

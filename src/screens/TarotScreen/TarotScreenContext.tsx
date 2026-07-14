@@ -1,5 +1,13 @@
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useCallback,
+  useMemo,
+} from 'react';
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils';
 
 export type TarotServiceType = {
   id: string;
@@ -28,7 +36,9 @@ interface AppProviderProps {
 export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
   const [tarotService, setTarotService] = useState<TarotServiceType[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
-  const fetchTarotServices = async (): Promise<TarotServiceType[]> => {
+  const fetchTarotServices = useCallback(async (): Promise<
+    TarotServiceType[]
+  > => {
     try {
       setLoading(true);
       const response = await apiService.get<TarotServiceType[]>(
@@ -39,11 +49,15 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
       return response.data;
     } catch (error) {
       setLoading(false);
-      console.error('Tarot servisleri yüklenirken hata oluştu:', error);
+      logger.error('Tarot servisleri yüklenirken hata oluştu', error);
       throw new Error('Tarot servisleri yüklenemedi!');
     }
-  };
-  const value = {tarotService, fetchTarotServices, loading};
+  }, []);
+
+  const value = useMemo(
+    () => ({tarotService, fetchTarotServices, loading}),
+    [tarotService, fetchTarotServices, loading],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

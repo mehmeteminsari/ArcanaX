@@ -1,4 +1,10 @@
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useMemo,
+} from 'react';
 
 interface birthdate {
   day: string;
@@ -45,25 +51,35 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
   const [isScrollEnabled, setScrollEnabled] = useState(true);
   const [contextErrors, setContextErrors] = useState(false);
 
-  const value = {
-    email,
-    setEmail,
+  const value = useMemo(
+    () => ({
+      email,
+      setEmail,
 
-    fullName,
-    setFullName,
+      fullName,
+      setFullName,
 
-    birthdate,
-    setBirthdate,
+      birthdate,
+      setBirthdate,
 
-    password,
-    setPassword,
+      password,
+      setPassword,
 
-    isScrollEnabled,
-    setScrollEnabled,
+      isScrollEnabled,
+      setScrollEnabled,
 
-    contextErrors,
-    setContextErrors,
-  };
+      contextErrors,
+      setContextErrors,
+    }),
+    [
+      email,
+      fullName,
+      birthdate,
+      password,
+      isScrollEnabled,
+      contextErrors,
+    ],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

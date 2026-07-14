@@ -4,8 +4,7 @@ import {COLORS, FONTS, SIZES} from '@/styles/theme';
 const imageWidth = SIZES.width * 0.25;
 const imageHeight = imageWidth * 1.4;
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       flex: 1,
     },
@@ -399,3 +398,5 @@ export const getStyles = () =>
       width: '100%',
     },
   });
+
+export const getStyles = () => styles;

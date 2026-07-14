@@ -2,7 +2,14 @@ import {apiService} from '@/services/APIService';
 import { NumerologyDetailResponse } from '@/types/service';
 import {showToast} from '@/utils/showToast';
 import {RouteProp, useRoute} from '@react-navigation/native';
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useCallback,
+  useMemo,
+} from 'react';
 
 type NumerologyDetail = {
   name: string;
@@ -59,7 +66,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
     checkSpecificNumber: false,
   });
 
-  const getSaveDetail = async () => {
+  const getSaveDetail = useCallback(async () => {
     try {
       const { data }: { data: { numerologyData: NumerologyDetailResponse } } = await apiService.get(`${type}/save-detail/${id}`);
       setNumerologyDetail({
@@ -79,14 +86,17 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
         type: 'error',
       });
     }
-  };
+  }, [type, id]);
 
-  const value = {
-    setNumerologyDetail,
-    numerologyDetail,
+  const value = useMemo(
+    () => ({
+      setNumerologyDetail,
+      numerologyDetail,
 
-    getSaveDetail,
-  };
+      getSaveDetail,
+    }),
+    [numerologyDetail, getSaveDetail],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

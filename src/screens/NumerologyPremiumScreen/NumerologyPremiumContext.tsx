@@ -7,7 +7,14 @@ import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {RootStackParamList} from '@/types/navigation/navigation';
 import {AxiosResponse} from 'axios';
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useCallback,
+  useMemo,
+} from 'react';
 
 interface ResponseType {
   message: string;
@@ -147,7 +154,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
   const [rating, setRating] = useState<number | null>(null);
   const [comment, setComment] = useState('');
 
-  const saveData = async () => {
+  const saveData = useCallback(async () => {
     const values = {
       userId: user?.id,
       saveName,
@@ -186,48 +193,80 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
     } finally {
       setSaveLoading(false);
     }
-  };
-
-  const value = {
-    numerologyDetail,
-    setNumerologyDetail,
-
-    lifePath,
-    setLifePath,
-
-    radicalNumber,
-    setRadicalNumber,
-
-    expressionNumber,
-    setExpressionNumber,
-
-    personalYear,
-    setPersonalYear,
-
-    pinnacleNumber,
-    setPinnacleNumber,
-
-    rulingPlanet,
-    setRulingPlanet,
-
-    karmicNumberDetails,
-    setKarmicNumberDetails,
-
+  }, [
+    user,
     saveName,
-    setSaveName,
-
-    saveData,
-    saveLoading,
-
-    completed,
-    setCompleted,
-
-    comment,
-    setComment,
-
     rating,
-    setRating,
-  };
+    comment,
+    numerologyDetail,
+    lifePath,
+    radicalNumber,
+    expressionNumber,
+    personalYear,
+    pinnacleNumber,
+    localeValue,
+    navigation,
+    dispatch,
+  ]);
+
+  const value = useMemo(
+    () => ({
+      numerologyDetail,
+      setNumerologyDetail,
+
+      lifePath,
+      setLifePath,
+
+      radicalNumber,
+      setRadicalNumber,
+
+      expressionNumber,
+      setExpressionNumber,
+
+      personalYear,
+      setPersonalYear,
+
+      pinnacleNumber,
+      setPinnacleNumber,
+
+      rulingPlanet,
+      setRulingPlanet,
+
+      karmicNumberDetails,
+      setKarmicNumberDetails,
+
+      saveName,
+      setSaveName,
+
+      saveData,
+      saveLoading,
+
+      completed,
+      setCompleted,
+
+      comment,
+      setComment,
+
+      rating,
+      setRating,
+    }),
+    [
+      numerologyDetail,
+      lifePath,
+      radicalNumber,
+      expressionNumber,
+      personalYear,
+      pinnacleNumber,
+      rulingPlanet,
+      karmicNumberDetails,
+      saveName,
+      saveData,
+      saveLoading,
+      completed,
+      comment,
+      rating,
+    ],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

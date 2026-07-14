@@ -116,4 +116,4 @@ const SpinningCard: React.FC<SpinningCardProps> = ({
   );
 };
 
-export default SpinningCard;
+export default React.memo(SpinningCard);

@@ -4,6 +4,7 @@ import {AxiosResponse} from 'axios';
 
 import {getStyles} from './styles';
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils';
 import LifePathSectionAccordion from './components/LifePathSectionAccordion';
 import {useNumerologyHistoryContext} from './NumerologyHistoryContext';
 import {Typography} from '@/components';
@@ -64,7 +65,7 @@ const LifePathSection = () => {
         });
         updateAgeSections(Number(response.data.age));
       } catch (error) {
-        console.error('PinnacleNumber API hatası:', error);
+        logger.error('PinnacleNumber API hatası', error);
       } finally {
         setLoading(false);
       }

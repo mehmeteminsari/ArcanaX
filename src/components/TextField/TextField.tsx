@@ -80,8 +80,7 @@ const TextField: React.FC<TextInputPropsTypes> = ({
     </View>
   );
 };
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       marginVertical: 10,
     },
@@ -128,5 +127,7 @@ export const getStyles = () =>
       tintColor: COLORS.black,
     },
   });
+
+export const getStyles = () => styles;
 
 export default TextField;

@@ -1,8 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {COLORS, SIZES} from 'styles/theme';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     ImageBackground: {
       width: SIZES.width,
       height: SIZES.height / 2.5,
@@ -101,3 +100,5 @@ export const getStyles = () =>
       width: 25,
     },
   });
+
+export const getStyles = () => styles;

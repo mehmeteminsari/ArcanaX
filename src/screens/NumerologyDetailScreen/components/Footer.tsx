@@ -11,6 +11,7 @@ import {SIZES} from '@/styles/theme';
 import {useRefsContext} from '@/context';
 import {balanceActions} from '@/store/balance/balanceActions';
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils/logger';
 import {RootStackParamList} from '@/utils/navigationUtils';
 
 type NumerologyDetailScreenRouteProp = RouteProp<
@@ -42,7 +43,7 @@ const Footer = () => {
         price: response.data.price,
       });
     } catch (error) {
-      console.log(error);
+      logger.error('getNumerologyPrice error', error);
     }
   };
 

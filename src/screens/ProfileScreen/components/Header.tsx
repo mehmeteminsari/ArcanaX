@@ -6,6 +6,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import {Icon, IconButton, Typography} from '@/components';
 
 import {getZodiacSign} from '@/utils/getZodiacType';
+import {logger} from '@/utils/logger';
 
 import {COLORS} from '@/styles/theme';
 import {getStyles} from '../styles';
@@ -48,10 +49,10 @@ const Header = () => {
           setZodiac(zod);
           setZodiacImage(zodiacImages[zod.engName]);
         } else {
-          console.warn('Zodiac not found for:', day, month);
+          logger.warn('Zodiac not found for', {day, month});
         }
       } else {
-        console.warn('Geçersiz doğum tarihi:', user.birthDate);
+        logger.warn('Geçersiz doğum tarihi', {birthDate: user.birthDate});
       }
     }
   }, [user]);

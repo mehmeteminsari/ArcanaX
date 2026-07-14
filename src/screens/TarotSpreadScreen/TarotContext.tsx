@@ -3,10 +3,18 @@ import i18n from '@/i18n';
 import {apiService} from '@/services/APIService';
 import {balanceActions} from '@/store/balance/balanceActions';
 import {showToast} from '@/utils/showToast';
+import {logger} from '@/utils/logger';
 import {useNavigation} from '@react-navigation/native';
 import {StackNavigationProp} from '@react-navigation/stack';
 import {RootStackParamList} from '@/types/navigation/navigation';
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useCallback,
+  useMemo,
+} from 'react';
 import {ImageSourcePropType} from 'react-native/types';
 
 interface TarotCard {
@@ -119,7 +127,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
     const [rating, setRating] = useState<number | null>(null);
     const [comment, setComment] = useState('');
 
-  const addCard = (card: TarotCard) => {
+  const addCard = useCallback((card: TarotCard) => {
     setSelectedCards(prevSelected => {
       const isCardSelected = prevSelected.some(c => c.id === card.id);
       if (isCardSelected) {
@@ -128,14 +136,15 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
         return [...prevSelected, card];
       }
     });
-  };
+  }, []);
 
-  const removeCard = (card: TarotCard) => {
+  const removeCard = useCallback((card: TarotCard) => {
     setSelectedCards(prevSelected => {
       return prevSelected.filter(c => c.id !== card.id);
     });
-  };
-  const fetchTarotCards = async () => {
+  }, []);
+
+  const fetchTarotCards = useCallback(async () => {
     try {
       setLoading(true);
       const response = await apiService.get< TarotCard[]>('tarot/cards');
@@ -143,24 +152,25 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
       setTarotCards(response.data);
     } catch (error) {
       setLoading(false);
-      console.error('Tarot servisleri yüklenirken hata oluştu:', error);
+      logger.error('Tarot servisleri yüklenirken hata oluştu', error);
       throw new Error('Tarot servisleri yüklenemedi!');
     }
-  };
-  const fetchTarotCard = async (id: string) => {
+  }, []);
+
+  const fetchTarotCard = useCallback(async (id: string) => {
     try {
       setLoading(true);
       const response = await apiService.get<TarotCardDetail>(`tarot/cards/${id}`);
       setSelectedCard(response.data);
     } catch (error) {
-      console.error('Tarot kartları yüklenirken hata oluştu:', error);
+      logger.error('Tarot kartları yüklenirken hata oluştu', error);
       throw new Error('Tarot kartları yüklenemedi!');
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const saveData = async () => {
+  const saveData = useCallback(async () => {
     try {
       setSaveLoading(true);
       await apiService.post('tarot/save', {
@@ -181,7 +191,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
         navigation.popToTop();
       }, 300);
     } catch (error) {
-      console.log(error);
+      logger.error('saveData error', error);
       showToast({
         message: i18n.t('TOAST.ERROR', {locale: localeValue}),
         type: 'error',
@@ -189,59 +199,83 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
     } finally {
       setSaveLoading(false);
     }
-  };
+  }, [spreadID, user, saveName, rating, comment, localeValue, dispatch, navigation]);
 
-  const value = {
-    question,
-    setQuestion,
-    readingType,
-    setReadingType,
-    readingStarted,
-    setReadingStarted,
+  const value = useMemo(
+    () => ({
+      question,
+      setQuestion,
+      readingType,
+      setReadingType,
+      readingStarted,
+      setReadingStarted,
 
-    addCard,
-    removeCard,
+      addCard,
+      removeCard,
 
-    selectedCards,
+      selectedCards,
 
-    setMessages,
-    messages,
+      setMessages,
+      messages,
 
-    setShowOpenButton,
-    showOpenButton,
+      setShowOpenButton,
+      showOpenButton,
 
-    setSelectedCard,
-    isSelectedCard,
+      setSelectedCard,
+      isSelectedCard,
 
-    setWritingLoading,
-    isWritingLoading,
+      setWritingLoading,
+      isWritingLoading,
 
-    setReadingCompleted,
-    readingCompleted,
+      setReadingCompleted,
+      readingCompleted,
 
-    fetchTarotCards,
-    tarotCards,
+      fetchTarotCards,
+      tarotCards,
 
-    fetchTarotCard,
+      fetchTarotCard,
 
-    setSpreadID,
-    spreadID,
+      setSpreadID,
+      spreadID,
 
-    setSaveName,
-    saveName,
+      setSaveName,
+      saveName,
 
-    saveData,
-    saveLoading,
-    setSaveLoading,
+      saveData,
+      saveLoading,
+      setSaveLoading,
 
-    comment,
-    setComment,
+      comment,
+      setComment,
 
-    rating,
-    setRating,
+      rating,
+      setRating,
 
-    setSelectedCards
-  };
+      setSelectedCards,
+    }),
+    [
+      question,
+      readingType,
+      readingStarted,
+      addCard,
+      removeCard,
+      selectedCards,
+      messages,
+      showOpenButton,
+      isSelectedCard,
+      isWritingLoading,
+      readingCompleted,
+      fetchTarotCards,
+      tarotCards,
+      fetchTarotCard,
+      spreadID,
+      saveName,
+      saveData,
+      saveLoading,
+      comment,
+      rating,
+    ],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

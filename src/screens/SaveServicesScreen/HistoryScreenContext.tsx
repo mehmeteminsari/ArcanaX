@@ -1,7 +1,15 @@
 import { useAppSelector } from '@/hooks';
 import { apiService } from '@/services/APIService';
 import { showToast } from '@/utils/showToast';
-import React, { createContext, useContext, ReactNode, useState } from 'react';
+import { logger } from '@/utils/logger';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useCallback,
+  useMemo,
+} from 'react';
 
 interface SaveType {
   id: string;
@@ -43,26 +51,29 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [shouldShowStoreReview, setShouldShowStoreReview] = useState(false);
 
-  const getSave = async (type: string) => {
-    try {
-      setLoading(true);
-      const result = await apiService.get<SaveType[]>(`${type}/save/${user?.id}`);
-      setSaveType(result.data);
-      console.log('getSave result:', result.data);
-      if (type === 'tarot' && result.data.length >= 3) {
-        setShouldShowStoreReview(true);
+  const getSave = useCallback(
+    async (type: string) => {
+      try {
+        setLoading(true);
+        const result = await apiService.get<SaveType[]>(`${type}/save/${user?.id}`);
+        setSaveType(result.data);
+        logger.debug('getSave result', {data: result.data});
+        if (type === 'tarot' && result.data.length >= 3) {
+          setShouldShowStoreReview(true);
+        }
+      } catch (error) {
+        showToast({
+          message: 'Sunucuya baplanırken bir hata oluştu.',
+          type: 'error',
+        });
+      } finally {
+        setLoading(false);
       }
-    } catch (error) {
-      showToast({
-        message: 'Sunucuya baplanırken bir hata oluştu.',
-        type: 'error',
-      });
-    } finally {
-      setLoading(false);
-    }
-  };
+    },
+    [user],
+  );
 
-  const getSaveDetail = async (type: string, id: string) => {
+  const getSaveDetail = useCallback(async (type: string, id: string) => {
     try {
       await apiService.get(`${type}/save-detail/${id}`);
     } catch (error) {
@@ -71,17 +82,20 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
         type: 'error',
       });
     }
-  };
+  }, []);
 
-  const value = {
-    getSave,
-    getSaveDetail,
-    saveType,
-    setSaveType,
-    loading,
-    shouldShowStoreReview,
-    setShouldShowStoreReview,
-  };
+  const value = useMemo(
+    () => ({
+      getSave,
+      getSaveDetail,
+      saveType,
+      setSaveType,
+      loading,
+      shouldShowStoreReview,
+      setShouldShowStoreReview,
+    }),
+    [getSave, getSaveDetail, saveType, loading, shouldShowStoreReview],
+  );
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };
 

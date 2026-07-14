@@ -1,8 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {COLORS, FONTS, SIZES} from 'styles/theme';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       paddingBottom: 220,
     },
@@ -73,3 +72,5 @@ export const getStyles = () =>
       tintColor: COLORS.cream,
     },
   });
+
+export const getStyles = () => styles;

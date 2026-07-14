@@ -1,5 +1,13 @@
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useCallback,
+  useMemo,
+} from 'react';
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils';
 
 type TarotCard = {
   id: string;
@@ -33,7 +41,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
 
   const [loading, setLoading] = useState<boolean>(false);
 
-  const fetchTarotCards = async () => {
+  const fetchTarotCards = useCallback(async () => {
     try {
       setLoading(true);
       const response = await apiService.get<TarotCard[]>('tarot/cards');
@@ -41,17 +49,31 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
       setTarotCards(response.data);
     } catch (error) {
       setLoading(false);
-      console.error('Tarot servisleri yüklenirken hata oluştu:', error);
+      logger.error('Tarot servisleri yüklenirken hata oluştu', error);
       throw new Error('Tarot servisleri yüklenemedi!');
     }
-  };
+  }, []);
 
-  const getFilteredTarotCards = (category: string) => {
-    const list = tarotCards.filter(card => card.category === category);
-    setCards(list);
-    return list;
-  };
-  const value = {tarotCards, fetchTarotCards, loading, setLoading, getFilteredTarotCards, cards};
+  const getFilteredTarotCards = useCallback(
+    (category: string) => {
+      const list = tarotCards.filter(card => card.category === category);
+      setCards(list);
+      return list;
+    },
+    [tarotCards],
+  );
+
+  const value = useMemo(
+    () => ({
+      tarotCards,
+      fetchTarotCards,
+      loading,
+      setLoading,
+      getFilteredTarotCards,
+      cards,
+    }),
+    [tarotCards, fetchTarotCards, loading, getFilteredTarotCards, cards],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

@@ -1,8 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {COLORS, SIZES} from 'styles/theme';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       flex: 1,
       paddingHorizontal: 30,
@@ -89,3 +88,5 @@ export const getStyles = () =>
       flexDirection:'row',
     },
   });
+
+export const getStyles = () => styles;

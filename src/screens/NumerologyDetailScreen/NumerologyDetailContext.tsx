@@ -2,6 +2,7 @@ import React, {
   createContext,
   useContext,
   ReactNode,
+  useMemo,
 } from 'react';
 
 interface AppContextType {
@@ -18,7 +19,7 @@ interface AppProviderProps {
 export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
 
 
-  const value = {};
+  const value = useMemo(() => ({}), []);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

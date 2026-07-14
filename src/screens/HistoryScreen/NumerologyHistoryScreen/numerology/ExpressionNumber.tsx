@@ -13,8 +13,10 @@ import {useRefsContext} from '@/context';
 
 import {getImageForNumber} from '@/utils/getImageForNumber';
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils';
 import {useNumerologyHistoryContext} from '../NumerologyHistoryContext';
-import Markdown, {MarkdownIt} from 'react-native-markdown-display';
+import Markdown from 'react-native-markdown-display';
+import {markdownParser} from '@/utils/markdown';
 import {COLORS, SIZES} from '@/styles/theme';
 import {Typography} from '@/components';
 import i18n from '@/i18n';
@@ -58,7 +60,7 @@ const ExpressionNumber = () => {
           expressionNumber: String(response.data.expressionNumber),
         });
       } catch (error) {
-        console.log(error);
+        logger.error('getExpressionNumber error', error);
       } finally {
         setLoading(false);
       }
@@ -121,11 +123,7 @@ const ExpressionNumber = () => {
         <View style={styles.accordionWrapper}>
           <View onLayout={handleLayout} ref={animatedref} collapsable={false}>
             <Markdown
-              markdownit={MarkdownIt({
-                typographer: true,
-                linkify: true,
-                breaks: true,
-              }).disable(['blockquote', 'list', 'code'])}
+              markdownit={markdownParser}
               //rules={rules}
               style={markdownStyles}>
               {expressionNumber.expressionNumber}

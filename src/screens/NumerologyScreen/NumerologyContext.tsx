@@ -3,6 +3,7 @@ import React, {
   useContext,
   ReactNode,
   useState,
+  useMemo,
   Dispatch,
   SetStateAction,
 } from 'react';
@@ -57,18 +58,21 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
     checkSpecificNumber: false,
   });
 
-  const value = {
-    height,
+  const value = useMemo(
+    () => ({
+      height,
 
-    isCalculate,
-    setCalculate,
+      isCalculate,
+      setCalculate,
 
-    setCalculationComplete,
-    isCalculationComplete,
+      setCalculationComplete,
+      isCalculationComplete,
 
-    setNumerologyDetail,
-    numerologyDetail,
-  };
+      setNumerologyDetail,
+      numerologyDetail,
+    }),
+    [height, isCalculate, isCalculationComplete, numerologyDetail],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

@@ -21,6 +21,7 @@ import {useTarotContext} from './TarotContext';
 import {getStyles} from './style';
 
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils/logger';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
 import {COLORS, SIZES} from '@/styles/theme';
@@ -77,7 +78,7 @@ const TarotSpreadWrapper = ({route}: any) => {
 
         setMessages(prevMessages => [...prevMessages, ...result.data.messages]);
       } catch (err) {
-        console.log('Bir hata oluştu', err);
+        logger.error('Bir hata oluştu', err);
       } finally {
         setWritingLoading(false);
         setTimeout(() => {

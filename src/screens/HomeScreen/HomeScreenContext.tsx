@@ -1,4 +1,10 @@
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useMemo,
+} from 'react';
 
 interface AppContextType {
   screenIndex: number;
@@ -13,10 +19,13 @@ interface AppProviderProps {
 
 export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
   const [screenIndex, setScreenIndex] = useState(0);
-  const value = {
-    screenIndex,
-    setScreenIndex,
-  };
+  const value = useMemo(
+    () => ({
+      screenIndex,
+      setScreenIndex,
+    }),
+    [screenIndex],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

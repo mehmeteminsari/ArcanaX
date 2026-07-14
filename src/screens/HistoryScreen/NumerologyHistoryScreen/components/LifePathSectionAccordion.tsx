@@ -11,7 +11,8 @@ import Animated, {
 } from 'react-native-reanimated';
 import {Pressable} from 'react-native-gesture-handler';
 import {useRefsContext} from '@/context';
-import Markdown, {MarkdownIt} from 'react-native-markdown-display';
+import Markdown from 'react-native-markdown-display';
+import {markdownParser} from '@/utils/markdown';
 import {COLORS} from '@/styles/theme';
 import {Typography} from '@/components';
 import i18n from '@/i18n';
@@ -102,11 +103,7 @@ const LifePathSectionAccordion: React.FC<LifePathSectionAccordionProps> = ({
         <View style={styles.lifePathSectionAccordionWrapper}>
           <View onLayout={handleLayout} ref={animatedref} collapsable={false}>
             <Markdown
-              markdownit={MarkdownIt({
-                typographer: true,
-                linkify: true,
-                breaks: true,
-              }).disable(['blockquote', 'list', 'code'])}
+              markdownit={markdownParser}
               //rules={rules}
               style={markdownStyles}>
               {content}

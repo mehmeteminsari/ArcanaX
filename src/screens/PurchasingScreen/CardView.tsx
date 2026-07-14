@@ -12,6 +12,39 @@ interface CardViewProps {
   setSelectedProduct: (product: Product) => void;
 }
 
+interface ProductCardProps {
+  item: Product;
+  isSelected: boolean;
+  boxWidth: number;
+  onPress: (product: Product) => void;
+}
+
+const ProductCard = React.memo(
+  ({item, isSelected, boxWidth, onPress}: ProductCardProps) => (
+    <Pressable onPress={() => onPress(item)}>
+      <Animated.View
+        style={[
+          styles.box,
+          {
+            width: boxWidth,
+            borderColor: isSelected ? COLORS.cream : 'transparent',
+          },
+        ]}>
+        <Icon name="token" style={styles.productListItemIcon} />
+        <Typography size="large" style={styles.titleText}>
+          {item.title}
+        </Typography>
+        <Typography size="small" style={styles.boxText}>
+          {item.description}
+        </Typography>
+        <Typography size="heading" style={styles.priceText}>
+          {item.localizedPrice}
+        </Typography>
+      </Animated.View>
+    </Pressable>
+  ),
+);
+
 export const CardView = ({
   products,
   selectedProduct,
@@ -22,6 +55,18 @@ export const CardView = ({
   const [scrollViewWidth, setScrollViewWidth] = React.useState(0);
 
   const boxWidth = scrollViewWidth * 0.5;
+
+  const renderItem = React.useCallback(
+    ({item}: {item: Product}) => (
+      <ProductCard
+        item={item}
+        isSelected={selectedProduct?.productId === item.productId}
+        boxWidth={boxWidth}
+        onPress={setSelectedProduct}
+      />
+    ),
+    [selectedProduct, boxWidth, setSelectedProduct],
+  );
 
   return (
     <View style={styles.container}>
@@ -44,34 +89,7 @@ export const CardView = ({
     { useNativeDriver: false }
   )}
   keyExtractor={(item, index) => `${index}-${item.productId}`}
-  renderItem={({ item }) => {
-    const isSelected = selectedProduct?.productId === item.productId;
-
-    return (
-      <Pressable onPress={() => setSelectedProduct(item)}>
-        <Animated.View
-          style={[
-            styles.box,
-            {
-              width: boxWidth,
-              borderColor: isSelected ? COLORS.cream : 'transparent',
-            },
-          ]}
-        >
-          <Icon name="token" style={styles.productListItemIcon} />
-          <Typography size="large" style={styles.titleText}>
-            {item.title}
-          </Typography>
-          <Typography size="small" style={styles.boxText}>
-            {item.description}
-          </Typography>
-          <Typography size="heading" style={styles.priceText}>
-            {item.localizedPrice}
-          </Typography>
-        </Animated.View>
-      </Pressable>
-    );
-  }}
+  renderItem={renderItem}
 />
 
       </View>

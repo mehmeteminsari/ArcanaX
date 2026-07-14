@@ -120,7 +120,7 @@ const ForgotPassword = () => {
       return response.data;
     } catch (e: any) {
       showToast({message: e.response.data.message, type: 'error'});
-      console.error('Forgot password request failed:', e.response.data.message);
+      logger.error('Forgot password request failed', e, {response: e.response?.data});
       setStep(1);
     } finally {
       setLoading(false);
@@ -139,7 +139,7 @@ const ForgotPassword = () => {
       return response.data;
     } catch (e: any) {
       showToast({message: e.response.data.message, type: 'error'});
-      console.error('Forgot password request failed:', e.response.data.message);
+      logger.error('Forgot password request failed', e, {response: e.response?.data});
       setStep(2);
     } finally {
       setLoading(false);
@@ -148,7 +148,7 @@ const ForgotPassword = () => {
 
   const handlePress = async () => {
     const validationErrors = validation(values);
-    console.log('validationErrors', validationErrors);
+    logger.debug('validationErrors', {validationErrors});
     Keyboard.dismiss();
     const {email, code, password} = values;
     if (step === 0) {
@@ -156,7 +156,7 @@ const ForgotPassword = () => {
         try {
           await forgotPassword(email);
         } catch (e: any) {
-          console.error('Hata oluştu:', e.message);
+          logger.error('Hata oluştu', e);
         }
         return;
       }
@@ -167,7 +167,7 @@ const ForgotPassword = () => {
         try {
           await verifyPassword(email, code);
         } catch (e: any) {
-          console.error('Hata oluştu:', e.message);
+          logger.error('Hata oluştu', e);
         }
         return;
       }
@@ -181,7 +181,7 @@ const ForgotPassword = () => {
         try {
           await resetPassword(email, password);
         } catch (e: any) {
-          console.error('Hata oluştu:', e.message);
+          logger.error('Hata oluştu', e);
         }
         return;
       }

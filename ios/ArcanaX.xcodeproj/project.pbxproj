@@ -11,8 +11,6 @@
 		0A28CDB788B94C03814C34A1 /* NotoSerifCondensed-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1326AE108D7D4995A63549B8 /* NotoSerifCondensed-LightItalic.ttf */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		299EC6B10CE04924BEAE4FD6 /* NotoSerif-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CB96E65E15B14EAEA2367127 /* NotoSerif-Bold.ttf */; };
-		4400F7312D8D0644002CF46A /* AppPurchasesConfiguration.storekit in Resources */ = {isa = PBXBuildFile; fileRef = 4400F7302D8D0644002CF46A /* AppPurchasesConfiguration.storekit */; };
-		4428B4A12D7DE72E008E1685 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4428B4A02D7DE72E008E1685 /* StoreKit.framework */; };
 		442DC52E2DA2C3D700472111 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 442DC52C2DA2C3D700472111 /* InfoPlist.strings */; };
 		445E396C2D93C9CE00BE6355 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 445E396B2D93C9CD00BE6355 /* GoogleService-Info.plist */; };
 		6F0D1EB12002157269895370 /* libPods-ArcanaX.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 0F9D386463F81BFE554E880F /* libPods-ArcanaX.a */; };
@@ -38,7 +36,6 @@
 		3B4392A12AC88292D35C810B /* Pods-ArcanaX.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ArcanaX.debug.xcconfig"; path = "Target Support Files/Pods-ArcanaX/Pods-ArcanaX.debug.xcconfig"; sourceTree = "<group>"; };
 		3E56E92B892F4616ADA55F7B /* NotoSerifCondensed-Thin.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "NotoSerifCondensed-Thin.ttf"; path = "../assets/fonts/NotoSerifCondensed-Thin.ttf"; sourceTree = "<group>"; };
 		4400F7302D8D0644002CF46A /* AppPurchasesConfiguration.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = AppPurchasesConfiguration.storekit; sourceTree = "<group>"; };
-		4428B4A02D7DE72E008E1685 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		442DC52D2DA2C3D700472111 /* tr */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = tr; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		442DC52F2DA2C3E300472111 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		445E396B2D93C9CD00BE6355 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
@@ -60,7 +57,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4428B4A12D7DE72E008E1685 /* StoreKit.framework in Frameworks */,
 				6F0D1EB12002157269895370 /* libPods-ArcanaX.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -84,7 +80,6 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				4428B4A02D7DE72E008E1685 /* StoreKit.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				0F9D386463F81BFE554E880F /* libPods-ArcanaX.a */,
 			);
@@ -186,10 +181,11 @@
 				KnownAssetTags = (
 					image,
 				);
-				LastUpgradeCheck = 1620;
+				LastUpgradeCheck = 2660;
 				TargetAttributes = {
 					13B07F861A680F5B00A75B9A = {
 						LastSwiftMigration = 1120;
+						ProvisioningStyle = Automatic;
 					};
 				};
 			};
@@ -226,7 +222,6 @@
 				8F15C48B834A4E07AC2814A2 /* NotoSerif-Thin.ttf in Resources */,
 				BBCE0F3EABE04D05A8DE3063 /* NotoSerifCondensed-BoldItalic.ttf in Resources */,
 				0578B7D326004FBCA4A15407 /* NotoSerifCondensed-Italic.ttf in Resources */,
-				4400F7312D8D0644002CF46A /* AppPurchasesConfiguration.storekit in Resources */,
 				0A28CDB788B94C03814C34A1 /* NotoSerifCondensed-LightItalic.ttf in Resources */,
 				96C54D5545804707B0D4A5AB /* NotoSerifCondensed-Medium.ttf in Resources */,
 				E4AD446E133C4BF1A563FA05 /* NotoSerifCondensed-MediumItalic.ttf in Resources */,
@@ -466,8 +461,9 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_TEAM = L5UY9KW5NY;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -524,6 +520,7 @@
 				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
 				USE_HERMES = true;
 			};
@@ -558,8 +555,9 @@
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = YES;
+				DEVELOPMENT_TEAM = L5UY9KW5NY;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -608,6 +606,7 @@
 				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				USE_HERMES = true;
 				VALIDATE_PRODUCT = YES;

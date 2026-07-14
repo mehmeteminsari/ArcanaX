@@ -9,6 +9,7 @@ import Typography from '../Typography/Typography';
 import i18n from '@/i18n';
 import Icon from '../Icon';
 import {useHaptic} from '@/utils';
+import {logger} from '@/utils/logger';
 import {
   flushFailedPurchasesCachedAsPendingAndroid,
   initConnection,
@@ -21,6 +22,26 @@ interface CustomHeaderProps {
   title?: boolean; // Prop to display the title
 }
 
+// The IAP connection only needs to be established once per app lifetime;
+// re-running it on every header tap re-triggers native setup for no benefit.
+let iapConnectionPromise: Promise<void> | null = null;
+
+const ensureIapConnection = () => {
+  if (!iapConnectionPromise) {
+    iapConnectionPromise = (async () => {
+      await initConnection();
+      if (Platform.OS === 'android') {
+        await flushFailedPurchasesCachedAsPendingAndroid();
+      }
+    })().catch(error => {
+      // allow a future call to retry if the initial connection attempt failed
+      iapConnectionPromise = null;
+      throw error;
+    });
+  }
+  return iapConnectionPromise;
+};
+
 const CustomHeader: React.FC<CustomHeaderProps> = ({
   leftIcon,
   rightIcon,
@@ -32,15 +53,12 @@ const CustomHeader: React.FC<CustomHeaderProps> = ({
   const haptic = useHaptic('soft');
   const openModal = async () => {
     try {
-      await initConnection();
-
-      Platform.OS === 'android' &&
-        (await flushFailedPurchasesCachedAsPendingAndroid());
+      await ensureIapConnection();
     } catch (error) {
       if (error instanceof PurchaseError) {
-        console.log({message: `[${error.code}]: ${error.message}`, error});
+        logger.error(`[${error.code}]: ${error.message}`, error);
       } else {
-        console.log({message: 'finishTransaction', error});
+        logger.error('finishTransaction', error);
       }
     }
     navigation.navigate('PurchasingScreen');

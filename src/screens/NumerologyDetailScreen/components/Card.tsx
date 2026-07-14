@@ -7,6 +7,7 @@ import {Typography} from '@/components';
 
 import {getStyles} from '../styles';
 import {getImageForNumber} from '@/utils/getImageForNumber';
+import {logger} from '@/utils/logger';
 import i18n from '@/i18n';
 import { useAppSelector } from '@/hooks';
 
@@ -33,7 +34,7 @@ const Card = () => {
     useRoute<RouteProp<RootStackParamList, 'NumerologyDetailScreen'>>();
   const {numerologyDetail} = route.params;
   const styles = getStyles();
-  console.log('numerologyDetail', numerologyDetail);
+  logger.debug('numerologyDetail', {numerologyDetail});
 
   useEffect(() => {
     if (numerologyDetail) {

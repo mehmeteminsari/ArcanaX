@@ -1,9 +1,5 @@
 import React from 'react';
-import {
-  View,
-  ListRenderItemInfo,
-  FlatList,
-} from 'react-native';
+import SharedSectionCards from '@/components/SectionCards/SectionCards';
 import {getStyles} from '../styles';
 
 interface SectionType {
@@ -22,19 +18,11 @@ const SectionCards: React.FC<SectionCardsProps> = ({
 }) => {
   const styles = getStyles();
 
-  const renderItem = ({item, index}: ListRenderItemInfo<SectionType>) => {
-    return (
-      <View style={styles.collapsibleMenuContent}>
-        {visibleIndex === index && <>{item.content}</>}
-      </View>
-    );
-  };
-
   return (
-    <FlatList
-      renderItem={renderItem}
-      data={sections}
-      extraData={visibleIndex}
+    <SharedSectionCards
+      sections={sections}
+      visibleIndex={visibleIndex}
+      contentStyle={styles.collapsibleMenuContent}
     />
   );
 };

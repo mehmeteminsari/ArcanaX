@@ -7,6 +7,7 @@ import {RootStackParamList} from '@/types/navigation/navigation';
 import {useNumerologyPremiumContext} from '../NumerologyPremiumContext';
 import {AxiosResponse} from 'axios';
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils/logger';
 import {Typography} from '@/components';
 import i18n from '@/i18n';
 import { useAppSelector } from '@/hooks';
@@ -54,7 +55,7 @@ const StaticInfo = () => {
             label: response.data.label,
           });
         } catch (error) {
-          console.log(error);
+          logger.error('getKarmicNumber error', error);
         }
       };
       getKarmicNumber();
@@ -76,7 +77,7 @@ const StaticInfo = () => {
           relationships: response.data.relationships,
         });
       } catch (error) {
-        console.log(error);
+        logger.error('getRulingPlanets error', error);
       } finally {
         setLoading(false);
       }

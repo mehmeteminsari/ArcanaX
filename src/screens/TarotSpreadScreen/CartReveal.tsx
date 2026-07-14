@@ -1,6 +1,6 @@
 import {Loading} from '@/components';
 import {COLORS, SIZES} from '@/styles/theme';
-import React, {useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {
   View,
   Text,
@@ -28,7 +28,8 @@ import {RouteProp, useNavigation} from '@react-navigation/native';
 import {RootStackParamList} from '@/types/navigation/navigation';
 import {getReadingTypeText} from '@/utils/getReadingTypeText';
 import {apiService} from '@/services/APIService';
-import Markdown, {MarkdownIt} from 'react-native-markdown-display';
+import Markdown from 'react-native-markdown-display';
+import {markdownParser} from '@/utils/markdown';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import i18n from '@/i18n';
 import {useAppDispatch, useAppSelector} from '@/hooks';
@@ -40,6 +41,35 @@ const markdownStyles = {
 };
 
 type CartRevealRouteProp = RouteProp<RootStackParamList, 'TarotSpreadScreen'>;
+
+type Message = {
+  content: string;
+  role: string;
+};
+
+const MessageBubble = React.memo(
+  ({
+    item,
+    styles,
+    animatedBadgeStyle,
+  }: {
+    item: Message;
+    styles: ReturnType<typeof getStyles>;
+    animatedBadgeStyle: ReturnType<typeof useAnimatedStyle>;
+  }) => (
+    <Animated.View style={[styles.resultContainer, animatedBadgeStyle]}>
+      <View
+        style={[
+          styles.result,
+          item.role === 'user' ? styles.selfMessage : styles.otherMessage,
+        ]}>
+        <Markdown markdownit={markdownParser} style={markdownStyles}>
+          {item.content}
+        </Markdown>
+      </View>
+    </Animated.View>
+  ),
+);
 
 const CartReveal = ({route}: {route: CartRevealRouteProp}) => {
   const {
@@ -224,6 +254,24 @@ const CartReveal = ({route}: {route: CartRevealRouteProp}) => {
     fetchTarotCard(String(item.id));
     openModal();
   };
+
+  const renderCard = useCallback(
+    ({item, index}: {item: (typeof selectedCards)[number]; index: number}) => (
+      <SpinningCard
+        backImageSource={back}
+        frontImageSource={String(item.frontImageSource)}
+        index={index}
+        isFlippedAll={isFlipped}
+        item={item}
+      />
+    ),
+    [back, isFlipped],
+  );
+
+  const cardKeyExtractor = useCallback(
+    (item: (typeof selectedCards)[number]) => String(item.id),
+    [],
+  );
   return (
     <View style={styles.cardRevealbackgroundContent}>
       <LinearGradient
@@ -249,15 +297,8 @@ const CartReveal = ({route}: {route: CartRevealRouteProp}) => {
           snapToInterval={SIZES.width * 0.7 + 12}
           onScroll={onScrollHandler}
           contentContainerStyle={styles.spinningCardFlatList}
-          renderItem={({item, index}) => (
-            <SpinningCard
-              backImageSource={back}
-              frontImageSource={String(item.frontImageSource)}
-              index={index}
-              isFlippedAll={isFlipped}
-              item={item}
-            />
-          )}
+          keyExtractor={cardKeyExtractor}
+          renderItem={renderCard}
         />
         {showOpenButton && (
           <View style={styles.isFlippedAllButtonContainer}>
@@ -294,26 +335,12 @@ const CartReveal = ({route}: {route: CartRevealRouteProp}) => {
         )}
 
         {messages.map((item, idx) => (
-          <Animated.View
-            style={[styles.resultContainer, animatedBadgeStyle]}
-            key={idx}>
-            <View
-              style={[
-                styles.result,
-                item.role === 'user' ? styles.selfMessage : styles.otherMessage,
-              ]}>
-              <Markdown
-                markdownit={MarkdownIt({
-                  typographer: true,
-                  linkify: true,
-                  breaks: true,
-                }).disable(['blockquote', 'list', 'code'])}
-                //rules={rules}
-                style={markdownStyles}>
-                {item.content}
-              </Markdown>
-            </View>
-          </Animated.View>
+          <MessageBubble
+            key={idx}
+            item={item}
+            styles={styles}
+            animatedBadgeStyle={animatedBadgeStyle}
+          />
         ))}
       </SafeAreaView>
       {isWritingLoading && (

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import MobileAds, {
   RewardedAd,
   RewardedAdEventType,
@@ -18,30 +18,6 @@ const adUnitId = Platform.select({
   android: 'ca-app-pub-4348716433106304/7546892492',
 });
 
-const createRewardedAd = (
-  setLoaded: any,
-  setRewarded: any,
-  isPersonalized: boolean,
-) => {
-  const newRewarded = RewardedAd.createForAdRequest(String(adUnitId), {
-    requestNonPersonalizedAdsOnly: !isPersonalized,
-  });
-
-  newRewarded.addAdEventListener(RewardedAdEventType.LOADED, () => {
-    logger.info('Rewarded ad loaded successfully');
-    setLoaded(true);
-  });
-
-  newRewarded.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => {
-    logger.info('Rewarded ad closed, loading new ad');
-    setLoaded(false);
-    createRewardedAd(setLoaded, setRewarded, isPersonalized);
-  });
-
-  newRewarded.load();
-  setRewarded(newRewarded);
-};
-
 const Advert = () => {
   const dispatch = useAppDispatch();
   const { localeValue } = useAppSelector(state => state.settings);
@@ -49,36 +25,61 @@ const Advert = () => {
   const [rewarded, setRewarded] = useState<RewardedAd | null>(null);
   const [isPersonalized, setIsPersonalized] = useState(true);
   const [loaded, setLoaded] = useState(false);
+  const rewardedRef = useRef<RewardedAd | null>(null);
+
+  const createRewardedAd = useCallback((personalized: boolean) => {
+    // remove listeners from the previous instance before replacing it
+    rewardedRef.current?.removeAllListeners();
+
+    const newRewarded = RewardedAd.createForAdRequest(String(adUnitId), {
+      requestNonPersonalizedAdsOnly: !personalized,
+    });
+
+    newRewarded.addAdEventListener(RewardedAdEventType.LOADED, () => {
+      logger.info('Rewarded ad loaded successfully');
+      setLoaded(true);
+    });
+
+    newRewarded.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => {
+      logger.info('Rewarded ad closed, loading new ad');
+      setLoaded(false);
+      createRewardedAd(personalized);
+    });
+
+    newRewarded.load();
+    rewardedRef.current = newRewarded;
+    setRewarded(newRewarded);
+  }, []);
 
   useEffect(() => {
     const initAds = async () => {
       const trackingStatus = await requestTrackingPermission();
-      console.log('🛡️ Tracking Permission:', trackingStatus);
+      logger.info('Tracking Permission', { trackingStatus });
       setIsPersonalized(trackingStatus === 'authorized');
 
       MobileAds()
         .initialize()
         .then(statuses => {
-          console.log('✅ Google Mobile Ads Başlatıldı:', statuses);
+          logger.info('Google Mobile Ads Başlatıldı', { statuses });
         });
 
-      createRewardedAd(setLoaded, setRewarded, trackingStatus === 'authorized');
+      createRewardedAd(trackingStatus === 'authorized');
     };
 
     initAds();
 
     return () => {
-      rewarded?.removeAllListeners();
+      rewardedRef.current?.removeAllListeners();
     };
-  }, []);
-  
+  }, [createRewardedAd]);
+
   useEffect(() => {
     if (!rewarded) return;
 
     const unsubscribeEarned = rewarded.addAdEventListener(
       RewardedAdEventType.EARNED_REWARD,
       async (reward: {amount: number}) => {
-        console.log('🏆 Kullanıcı ödül kazandı:', reward);
+        logger.info('Kullanıcı ödül kazandı', { reward });
         await dispatch(
           balanceActions.addBalance({
             userId: String(user?.id),

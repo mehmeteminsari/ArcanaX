@@ -1,7 +1,6 @@
 import {StyleSheet} from 'react-native';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     checked: {
       width:'100%',
       height: '100%',
@@ -12,3 +11,5 @@ export const getStyles = () =>
       tintColor: 'red',
     },
   });
+
+export const getStyles = () => styles;

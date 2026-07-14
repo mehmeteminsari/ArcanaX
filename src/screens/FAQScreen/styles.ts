@@ -1,8 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {COLORS, SIZES} from 'styles/theme';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       flex: 1,
       paddingTop: 10,
@@ -59,3 +58,5 @@ export const getStyles = () =>
       textAlign: 'center',
     },
   });
+
+export const getStyles = () => styles;

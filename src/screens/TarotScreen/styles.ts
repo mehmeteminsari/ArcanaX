@@ -1,8 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {COLORS, SIZES} from '@/styles/theme';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       flex: 1,
       backgroundColor: COLORS.black,
@@ -88,3 +87,5 @@ export const getStyles = () =>
       color: COLORS.cream,
     },
   });
+
+export const getStyles = () => styles;

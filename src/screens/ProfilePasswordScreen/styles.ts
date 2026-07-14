@@ -1,8 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {COLORS} from 'styles/theme';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     textField: {
       height: 45,
       color: COLORS.cream,
@@ -49,3 +48,5 @@ export const getStyles = () =>
       textAlign: 'center',
     },
   });
+
+export const getStyles = () => styles;

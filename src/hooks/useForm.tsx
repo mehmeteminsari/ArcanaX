@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useCallback, useState} from 'react';
 import {View, ViewProps} from 'react-native';
 
 interface FormProps extends ViewProps {
@@ -26,22 +26,28 @@ export const useForm = <T extends object>(
   const [values, setValues] = useState<T>(initialFieldValues);
   const [errors, setErrors] = useState<ValidationErrors>({});
 
-  const handleInputChange = (inputName: string, value: string | number) => {
-    setValues({
-      ...values,
-      [inputName]: value,
-    });
+  const handleInputChange = useCallback(
+    (inputName: string, value: string | number) => {
+      setValues(prevValues => {
+        const updatedValues = {
+          ...prevValues,
+          [inputName]: value,
+        };
 
-    if (validateOnChange) {
-      const validationResult = validation({...values, [inputName]: value});
-      setErrors(validationResult);
-    }
-  };
+        if (validateOnChange) {
+          setErrors(validation(updatedValues));
+        }
 
-  const resetForm = () => {
+        return updatedValues;
+      });
+    },
+    [validateOnChange, validation],
+  );
+
+  const resetForm = useCallback(() => {
     setValues(initialFieldValues);
     setErrors({});
-  };
+  }, [initialFieldValues]);
 
   return {
     values,

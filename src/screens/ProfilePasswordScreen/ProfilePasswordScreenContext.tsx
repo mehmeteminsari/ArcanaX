@@ -1,4 +1,11 @@
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useContext,
+  ReactNode,
+  useState,
+  useCallback,
+  useMemo,
+} from 'react';
 
 interface PasswordVisibleState {
   currentPassword: boolean;
@@ -27,20 +34,23 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
     confirmNewPassword: true,
   });
 
-  const updatePasswordVisible = (
-    key: keyof PasswordVisibleState,
-    newValue: boolean,
-  ) => {
-    setPasswordVisible(prevState => ({
-      ...prevState,
-      [key]: newValue,
-    }));
-  };
+  const updatePasswordVisible = useCallback(
+    (key: keyof PasswordVisibleState, newValue: boolean) => {
+      setPasswordVisible(prevState => ({
+        ...prevState,
+        [key]: newValue,
+      }));
+    },
+    [],
+  );
 
-  const value = {
-    passwordVisible,
-    updatePasswordVisible,
-  };
+  const value = useMemo(
+    () => ({
+      passwordVisible,
+      updatePasswordVisible,
+    }),
+    [passwordVisible, updatePasswordVisible],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

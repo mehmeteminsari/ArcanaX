@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 import {Icon, Typography} from '@/components';
 
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils/logger';
 
 import {useAppSelector} from '@/hooks';
 
@@ -39,7 +40,7 @@ const Transactions = () => {
           setTransactions([...response.data]);
         }
       } catch (error) {
-        console.log(error);
+        logger.error('getTransactions error', error);
       } finally {
         setLoading(false);
       }

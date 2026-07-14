@@ -1,5 +1,5 @@
 import { View, StyleSheet, useWindowDimensions, ViewToken } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Animated, {
   interpolateColor,
   useAnimatedRef,
@@ -31,9 +31,9 @@ const FlatListRender = () => {
     contextErrors,
     setScrollEnabled,
   } = useOnboardingContext();
-  const openModal = () => {
+  const openModal = useCallback(() => {
     languageChangeSheetRef.current?.present()
-  };
+  }, [languageChangeSheetRef]);
 
   useEffect(() => {
     checkFormCompletion(currentIndex);
@@ -101,15 +101,20 @@ const FlatListRender = () => {
       backgroundColor,
     };
   });
+  const renderItem = useCallback(
+    ({ item, index }: { item: OnboardingData; index: number }) => (
+      <RenderItem item={item} index={index} x={x} openSheet={openModal} />
+    ),
+    [x, openModal],
+  );
+
   return (
     <View style={styles.container}>
       <Animated.FlatList
         ref={flatListRef}
         onScroll={onScroll}
         data={data}
-        renderItem={({ item, index }) => (
-          <RenderItem item={item} index={index} x={x} openSheet={openModal} />
-        )}
+        renderItem={renderItem}
         scrollEventThrottle={16}
         horizontal
         bounces={false}

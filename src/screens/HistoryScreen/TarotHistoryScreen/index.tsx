@@ -19,7 +19,8 @@ import {showToast} from '@/utils/showToast';
 import {TarotResponse} from '@/types/service';
 
 import {COLORS, SIZES} from '@/styles/theme';
-import Markdown, {MarkdownIt} from 'react-native-markdown-display';
+import Markdown from 'react-native-markdown-display';
+import {markdownParser} from '@/utils/markdown';
 import i18n from '@/i18n';
 import {useAppSelector} from '@/hooks';
 
@@ -109,11 +110,7 @@ const TarotHistoryScreen = () => {
                       : styles.otherMessage,
                   ]}>
                   <Markdown
-                    markdownit={MarkdownIt({
-                      typographer: true,
-                      linkify: true,
-                      breaks: true,
-                    }).disable(['blockquote', 'list', 'code'])}
+                    markdownit={markdownParser}
                     //rules={rules}
                     style={markdownStyles}>
                     {item.content}

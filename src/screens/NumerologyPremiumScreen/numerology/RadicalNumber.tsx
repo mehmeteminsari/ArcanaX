@@ -16,8 +16,10 @@ import {getImageForNumber} from '@/utils/getImageForNumber';
 import {useNumerologyPremiumContext} from '../NumerologyPremiumContext';
 import {AxiosResponse} from 'axios';
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils/logger';
 import {Typography} from '@/components';
-import Markdown, {MarkdownIt} from 'react-native-markdown-display';
+import Markdown from 'react-native-markdown-display';
+import {markdownParser} from '@/utils/markdown';
 import {COLORS, SIZES} from '@/styles/theme';
 import i18n from '@/i18n';
 import {useAppSelector} from '@/hooks';
@@ -59,7 +61,7 @@ const RadicalNumber = ({numerologyDetail}: {numerologyDetail: NumerologyDetail})
           id: response.data.id,
         });
       } catch (error) {
-        console.log(error);
+        logger.error('getRadicalNumber error', error);
       } finally {
         setLoading(false);
       }
@@ -122,11 +124,7 @@ const RadicalNumber = ({numerologyDetail}: {numerologyDetail: NumerologyDetail})
         <View style={styles.accordionWrapper}>
           <View onLayout={handleLayout} ref={animatedref} collapsable={false}>
             <Markdown
-              markdownit={MarkdownIt({
-                typographer: true,
-                linkify: true,
-                breaks: true,
-              }).disable(['blockquote', 'list', 'code'])}
+              markdownit={markdownParser}
               //rules={rules}
               style={markdownStyles}>
               {radicalNumber.message}

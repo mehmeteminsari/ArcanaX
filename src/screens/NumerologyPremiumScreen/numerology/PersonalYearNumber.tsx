@@ -15,10 +15,12 @@ import {getStyles} from '../styles';
 import {useNumerologyPremiumContext} from '../NumerologyPremiumContext';
 import {getImageForNumber} from '@/utils/getImageForNumber';
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils/logger';
 import {AxiosResponse} from 'axios';
 import {COLORS, SIZES} from '@/styles/theme';
 import {Typography} from '@/components';
-import Markdown, {MarkdownIt} from 'react-native-markdown-display';
+import Markdown from 'react-native-markdown-display';
+import {markdownParser} from '@/utils/markdown';
 import i18n from '@/i18n';
 import {useAppSelector} from '@/hooks';
 import {NumerologyDetail} from '@/types/navigation/navigation';
@@ -52,7 +54,7 @@ const PersonalYearNumber = ({numerologyDetail}: {numerologyDetail: NumerologyDet
           });
         setPersonalYear({message: response.data.message, id: response.data.id});
       } catch (error) {
-        console.log(error);
+        logger.error('getPersonalYear error', error);
       } finally {
         setLoading(false);
       }
@@ -119,11 +121,7 @@ const PersonalYearNumber = ({numerologyDetail}: {numerologyDetail: NumerologyDet
         <View style={styles.accordionWrapper}>
           <View onLayout={handleLayout} ref={animatedref} collapsable={false}>
             <Markdown
-              markdownit={MarkdownIt({
-                typographer: true,
-                linkify: true,
-                breaks: true,
-              }).disable(['blockquote', 'list', 'code'])}
+              markdownit={markdownParser}
               //rules={rules}
               style={markdownStyles}>
               {personalYear.message}

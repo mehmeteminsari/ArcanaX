@@ -9,6 +9,7 @@ import axios, {
 import { getStore } from '@/store/storeAccessor';
 import { showToast } from '@/utils/showToast';
 import crashlytics from '@react-native-firebase/crashlytics';
+import { logger } from '@/utils/logger';
 
 class APIService {
   private static instance: APIService;
@@ -49,11 +50,12 @@ class APIService {
       ): Promise<InternalAxiosRequestConfig> => {
         const headers = this.getHeaders();
 
-        console.log('🚀 REQUEST');
-        console.log('URL:', `${config.baseURL || ''}${config.url || ''}`);
-        console.log('METHOD:', config.method?.toUpperCase());
-        console.log('HEADERS:', headers);
-        console.log('BODY:', config.data);
+        logger.log('🚀 REQUEST', {
+          url: `${config.baseURL || ''}${config.url || ''}`,
+          method: config.method?.toUpperCase(),
+          headers,
+          body: config.data,
+        });
 
 
         return {
@@ -73,7 +75,7 @@ class APIService {
         const store = getStore();
         const state = store.getState();
         if (error.code === 'ECONNABORTED') {
-          console.error('İstek zaman aşımına uğradı:', error.message);
+          logger.error('İstek zaman aşımına uğradı', error);
           showToast({
             message: 'Sunucuya ulaşılamıyor. Lütfen bağlantınızı kontrol edin.',
             type: 'error',
@@ -86,12 +88,12 @@ class APIService {
         try {
           crashlytics().recordError(
             new Error(
-              `email:${state.auth.user.email} url: ${error.config?.url
+              `email:${state.auth.user?.email} url: ${error.config?.url
               }, errorMessage: ${JSON.stringify(error.response?.data)}`,
             ),
           );
         } catch (e) {
-          console.log('Failed to log error to Crashlytics:', e);
+          logger.warn('Failed to log error to Crashlytics', {error: e});
         }
         return Promise.reject(error);
       },

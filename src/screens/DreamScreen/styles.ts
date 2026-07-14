@@ -1,8 +1,7 @@
 import {StyleSheet} from 'react-native';
 import {COLORS, FONTS, SIZES} from 'styles/theme';
 
-export const getStyles = () =>
-  StyleSheet.create({
+const styles = StyleSheet.create({
     container: {
       flex: 1,
       justifyContent: 'space-between',
@@ -100,3 +99,5 @@ export const getStyles = () =>
       zIndex: 3,
     },
   });
+
+export const getStyles = () => styles;

@@ -1,4 +1,4 @@
-import React, {createContext, useContext, ReactNode} from 'react';
+import React, {createContext, useContext, ReactNode, useMemo} from 'react';
 
 // interface User {
 //   id: string;
@@ -19,7 +19,7 @@ interface AppProviderProps {
 }
 
 export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
-  const value = {};
+  const value = useMemo(() => ({}), []);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

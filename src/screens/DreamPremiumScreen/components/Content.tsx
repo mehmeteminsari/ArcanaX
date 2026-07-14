@@ -11,7 +11,8 @@ import {useDreamContext} from '../DreamScreenContext';
 
 import {getStyles} from '../styles';
 import {COLORS} from '@/styles/theme';
-import Markdown, {MarkdownIt} from 'react-native-markdown-display';
+import Markdown from 'react-native-markdown-display';
+import {markdownParser} from '@/utils/markdown';
 
 const markdownStyles = {
   body: {color: COLORS.cream, fontSize: 15, fontFamily: 'NotoSerif-Regular'},
@@ -60,11 +61,7 @@ const Content = () => {
                 item.role === 'user' ? styles.selfMessage : styles.otherMessage,
               ]}>
               <Markdown
-                markdownit={MarkdownIt({
-                  typographer: true,
-                  linkify: true,
-                  breaks: true,
-                }).disable(['blockquote', 'list', 'code'])}
+                markdownit={markdownParser}
                 //rules={rules}
                 style={markdownStyles}>
                 {item.content}

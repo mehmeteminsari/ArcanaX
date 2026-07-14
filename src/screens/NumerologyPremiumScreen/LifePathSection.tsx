@@ -8,6 +8,7 @@ import {getStyles} from './styles';
 import StaticInfo from './components/StaticInfo';
 import {AxiosResponse} from 'axios';
 import {apiService} from '@/services/APIService';
+import {logger} from '@/utils/logger';
 import {calculatePinnacleNumber} from '@/utils/calculateNumerology';
 import {useNumerologyPremiumContext} from './NumerologyPremiumContext';
 import { Typography } from '@/components';
@@ -75,7 +76,7 @@ const LifePathSection = () => {
         });
         updateAgeSections(Number(response.data.message.age));
       } catch (error) {
-        console.log(error);
+        logger.error('getPinnacleNumber error', error);
       } finally {
         setLoading(false);
       }
