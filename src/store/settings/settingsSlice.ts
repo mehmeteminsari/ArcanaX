@@ -3,10 +3,12 @@ import {createSlice} from '@reduxjs/toolkit';
 export interface SettingsState {
   localeValue: string;
   isOnboardingCompleted: boolean;
+  hasSeenTarotIntro: boolean;
 }
 const initialState: SettingsState = {
   localeValue: 'en',
   isOnboardingCompleted: false,
+  hasSeenTarotIntro: false,
 };
 export const settingsSlice = createSlice({
   name: 'settings',
@@ -18,7 +20,11 @@ export const settingsSlice = createSlice({
     setOnboardingCompleted: state => {
       state.isOnboardingCompleted = true;
     },
+    setTarotIntroSeen: state => {
+      state.hasSeenTarotIntro = true;
+    },
   },
 });
-export const {setLocale, setOnboardingCompleted} = settingsSlice.actions;
+export const {setLocale, setOnboardingCompleted, setTarotIntroSeen} =
+  settingsSlice.actions;
 export default settingsSlice.reducer;

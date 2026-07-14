@@ -34,6 +34,7 @@ export type RootStackParamList = {
   Login: undefined;
   Register: undefined;
   Onboarding: undefined;
+  TarotIntroScreen: undefined;
 };
 
 declare global {

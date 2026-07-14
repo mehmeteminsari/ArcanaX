@@ -1,18 +1,36 @@
 import React from 'react';
 import {createStackNavigator} from '@react-navigation/stack';
-import {LoginScreen, Onboarding} from '@/screens';
+import {LoginScreen, Onboarding, TarotIntroScreen} from '@/screens';
 import {useAppSelector} from '@/hooks';
 
 const Stack = createStackNavigator();
 
 export const AuthStack = () => {
-  const {isOnboardingCompleted} = useAppSelector(state => state.settings);
+  const {isOnboardingCompleted, hasSeenTarotIntro} = useAppSelector(
+    state => state.settings,
+  );
+
+  const initialRouteName = !hasSeenTarotIntro
+    ? 'TarotIntroScreen'
+    : isOnboardingCompleted
+    ? 'Login'
+    : 'OnboardingScreen';
 
   return (
     <Stack.Navigator
       screenOptions={{headerShown: false}}
-      initialRouteName={isOnboardingCompleted ? 'Login' : 'OnboardingScreen'}>
-     {!isOnboardingCompleted && (
+      initialRouteName={initialRouteName}>
+      {!hasSeenTarotIntro && (
+        <Stack.Screen
+          options={{
+            headerShown: false,
+          }}
+          name="TarotIntroScreen"
+          component={TarotIntroScreen}
+        />
+      )}
+
+      {!isOnboardingCompleted && (
         <Stack.Screen
           options={{
             headerShown: false,

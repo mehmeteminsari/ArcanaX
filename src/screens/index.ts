@@ -1,6 +1,7 @@
 export {default as HomeScreen} from './HomeScreen/index';
 export {default as LoginScreen} from './LoginScreen/index';
 export {default as Onboarding} from './Onboarding/index';
+export {default as TarotIntroScreen} from './TarotIntroScreen/index';
 export {default as TarotScreen} from './TarotScreen/index';
 export {default as TarotDetail} from './TarotDetail/index';
 export {default as TarotCardDetail} from './TarotCardDetail/index';
