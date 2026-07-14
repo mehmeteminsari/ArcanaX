@@ -1,6 +1,13 @@
 import {apiService} from '@/services/APIService';
 import {SIZES} from '@/styles/theme';
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  ReactNode,
+  useMemo,
+  useState,
+} from 'react';
 import {SharedValue, useSharedValue, withSpring} from 'react-native-reanimated';
 
 export type TarotCard = {
@@ -64,7 +71,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
   });
   const [loading, setLoading] = useState<boolean>(false);
 
-  const fetchTarotCard = async (id: string) => {
+  const fetchTarotCard = useCallback(async (id: string) => {
     try {
       setLoading(true);
       const response = await apiService.get<TarotCardDetail>(
@@ -77,19 +84,22 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
-  const value = {
-    tarotCards,
-    setTarotCards,
+  const value = useMemo(
+    () => ({
+      tarotCards,
+      setTarotCards,
 
-    fetchTarotCard,
-    setTarotCardDetail,
-    tarotCardDetail,
+      fetchTarotCard,
+      setTarotCardDetail,
+      tarotCardDetail,
 
-    setLoading,
-    loading,
-  };
+      setLoading,
+      loading,
+    }),
+    [tarotCards, fetchTarotCard, tarotCardDetail, loading],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

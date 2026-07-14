@@ -1,6 +1,13 @@
 import {apiService} from '@/services/APIService';
 import {SIZES} from '@/styles/theme';
-import React, {createContext, useContext, ReactNode, useState} from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  ReactNode,
+  useMemo,
+  useState,
+} from 'react';
 import {SharedValue, useSharedValue, withSpring} from 'react-native-reanimated';
 
 export type TarotCard = {
@@ -41,7 +48,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
   const [lastRemovedCard, setLastRemovedCard] = useState<TarotCard | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
-  const fetchTarotCards = async () => {
+  const fetchTarotCards = useCallback(async () => {
     try {
       setLoading(true);
       const response = await apiService.get<TarotCard[]>('tarot/cards');
@@ -52,35 +59,51 @@ export const AppProvider: React.FC<AppProviderProps> = ({children}) => {
     } finally {
       setLoading(false);
     }
-  };
-  const handleSelectCard = (card: TarotCard) => {
-    if (selectedCards.some(c => c.id === card.id)) {
-      handleRemoveCard(card);
-    } else if (selectedCards.length < 5) {
-      setSelectedCards([...selectedCards, card]);
-    }
-  };
+  }, []);
 
-  const handleRemoveCard = (card: TarotCard) => {
+  const handleRemoveCard = useCallback((card: TarotCard) => {
     setSelectedCards(prev => {
       const exists = prev.some(c => c.id === card.id);
       if (exists) setLastRemovedCard(card);
       return prev.filter(c => c.id !== card.id);
     });
-  };
-  const value = {
-    fetchTarotCards,
-    tarotCards,
-    setTarotCards,
-    loading,
-    setLoading,
-    selectedCards,
-    setSelectedCards,
-    handleSelectCard,
-    handleRemoveCard,
-    setLastRemovedCard,
-    lastRemovedCard,
-  };
+  }, []);
+
+  const handleSelectCard = useCallback(
+    (card: TarotCard) => {
+      if (selectedCards.some(c => c.id === card.id)) {
+        handleRemoveCard(card);
+      } else if (selectedCards.length < 5) {
+        setSelectedCards([...selectedCards, card]);
+      }
+    },
+    [selectedCards, handleRemoveCard],
+  );
+
+  const value = useMemo(
+    () => ({
+      fetchTarotCards,
+      tarotCards,
+      setTarotCards,
+      loading,
+      setLoading,
+      selectedCards,
+      setSelectedCards,
+      handleSelectCard,
+      handleRemoveCard,
+      setLastRemovedCard,
+      lastRemovedCard,
+    }),
+    [
+      fetchTarotCards,
+      tarotCards,
+      loading,
+      selectedCards,
+      handleSelectCard,
+      handleRemoveCard,
+      lastRemovedCard,
+    ],
+  );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

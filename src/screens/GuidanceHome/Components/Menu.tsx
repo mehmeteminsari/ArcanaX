@@ -6,7 +6,7 @@ import { responsiveSize } from '@/utils/responsiveSize';
 import {showToast} from '@/utils/showToast';
 import {useBottomTabBarHeight} from '@react-navigation/bottom-tabs';
 import {useNavigation} from '@react-navigation/native';
-import React from 'react';
+import React, {useCallback, useMemo} from 'react';
 import {View, FlatList, StyleSheet, Pressable} from 'react-native';
 import Animated, {FadeInUp} from 'react-native-reanimated';
 
@@ -61,7 +61,7 @@ const menuItems: MenuItem[] = [
   },
 ];
 
-const List = ({item, index, navigation, localeValue}) => {
+const List = React.memo(({item, index, navigation, localeValue}: any) => {
   const {handlers, animatedStyle} = useScaleAnimation();
   return (
     <Pressable
@@ -92,27 +92,36 @@ const List = ({item, index, navigation, localeValue}) => {
       </Animated.View>
     </Pressable>
   );
-};
+});
 
 const AnimatedMenu = () => {
   const navigation = useNavigation();
   const {localeValue} = useAppSelector(state => state.settings);
   const tabBarHeight = useBottomTabBarHeight();
+
+  const contentContainerStyle = useMemo(
+    () => ({paddingBottom: tabBarHeight}),
+    [tabBarHeight],
+  );
+
+  const renderItem = useCallback(
+    ({item, index}) => (
+      <List
+        item={item}
+        index={index}
+        navigation={navigation}
+        localeValue={localeValue}
+      />
+    ),
+    [navigation, localeValue],
+  );
+
   return (
     <FlatList
       data={menuItems}
       keyExtractor={item => item.id}
-      contentContainerStyle={{
-        paddingBottom: tabBarHeight,
-      }}
-      renderItem={({item, index}) => (
-        <List
-          item={item}
-          index={index}
-          navigation={navigation}
-          localeValue={localeValue}
-        />
-      )}
+      contentContainerStyle={contentContainerStyle}
+      renderItem={renderItem}
       showsVerticalScrollIndicator={false}
       showsHorizontalScrollIndicator={false}
     />

@@ -32,7 +32,7 @@ const CARD_HEIGHT = 140;
 const CENTER_X = width / 2.2 - CARD_WIDTH / 3;
 const CENTER_Y = height / 3 - CARD_HEIGHT / 2;
 
-const getCardPositions = () => [
+const CARD_POSITIONS = [
   {x: CENTER_X, y: CENTER_Y},
   {x: CENTER_X, y: CENTER_Y + CARD_HEIGHT + 20},
   {x: CENTER_X - CARD_WIDTH - 20, y: CENTER_Y},
@@ -41,7 +41,7 @@ const getCardPositions = () => [
 ];
 
 const AnimatedCard = () => {
-  const positions = getCardPositions();
+  const positions = CARD_POSITIONS;
   const {localeValue} = useAppSelector(state => state.settings);
   const [activeIndex, setActiveIndex] = useState(null);
   const [activeInfo, setActiveInfo] = useState(false);

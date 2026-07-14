@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useMemo, useState} from 'react';
 import {
   View,
   TextInput,
@@ -21,11 +21,14 @@ const MyCardSelect = () => {
 
   const {myTarotSheetRef} = useRefsContext();
 
-  const filteredCards = tarotCards.filter(
-    card =>
-      card.name.toLowerCase().includes(searchText.toLowerCase()) ||
-      card.engName.toLowerCase().includes(searchText.toLowerCase()),
-  );
+  const filteredCards = useMemo(() => {
+    const query = searchText.toLowerCase();
+    return tarotCards.filter(
+      card =>
+        card.name.toLowerCase().includes(query) ||
+        card.engName.toLowerCase().includes(query),
+    );
+  }, [tarotCards, searchText]);
 
   return (
     <View style={styles.container}>
